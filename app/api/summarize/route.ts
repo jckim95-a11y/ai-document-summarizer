@@ -71,10 +71,12 @@ export async function POST(request: Request) {
         `[summarize] 완료 ${Date.now() - startTime}ms keywords=${result.keywords.length} ratio=${(lengthRatio * 100).toFixed(1)}%`
       );
       return NextResponse.json(result);
-    } catch {
+    } catch (err) {
+      console.error('[summarize] OpenAI 호출 실패:', err instanceof Error ? err.message : err);
       return errorResponse('SUMMARIZE_FAILED', '요약 처리 중 오류가 발생했습니다', 500);
     }
-  } catch {
+  } catch (err) {
+    console.error('[summarize] 처리 실패:', err instanceof Error ? err.message : err);
     return errorResponse('SUMMARIZE_FAILED', '요약 처리 중 오류가 발생했습니다', 500);
   }
 }
