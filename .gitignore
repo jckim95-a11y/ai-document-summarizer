@@ -33,6 +33,9 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# trash-can (삭제 대기 폴더)
+/trash-can
+
 # vercel
 .vercel
 
