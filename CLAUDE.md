@@ -2,13 +2,13 @@
 
 ## 프로젝트 개요
 
-AI 문서 요약 서비스. 사용자가 PDF/TXT 파일을 업로드하면 Claude API로 한국어 요약과 핵심 키워드(3~7개)를 추출한다.
+AI 문서 요약 서비스. 사용자가 PDF/TXT 파일을 업로드하면 OpenAI API(gpt-4o-mini)로 한국어 요약과 핵심 키워드(3~7개)를 추출한다.
 상세 기획은 [PRD.md](PRD.md) 참고.
 
 ## 기술 스택 (고정)
 
 - **프레임워크**: Next.js (App Router) — 다른 프레임워크로 교체·마이그레이션 금지
-- **AI 엔진**: Claude API (서버 측 API Route에서만 호출)
+- **AI 엔진**: OpenAI API — gpt-4o-mini (서버 측 API Route에서만 호출)
 - **배포**: Vercel
 
 ## 언어·주석 규칙
@@ -35,7 +35,7 @@ AI 문서 요약 서비스. 사용자가 PDF/TXT 파일을 업로드하면 Claud
 - `.env`에 저장된 값을 읽어서 사용한다.
   - **Supabase**: Supabase CLI를 설치하고 `.env`의 `SUPABASE_ACCESS_TOKEN`으로 작업한다.
   - **Vercel**: Vercel CLI를 설치하고 `.env`의 `VERCEL_TOKEN`으로 인증해 작업한다.
-  - **Claude API**: `.env`의 `ANTHROPIC_API_KEY`를 서버 측(API Route)에서만 사용한다.
+  - **OpenAI API**: `.env`의 `OPENAI_API_KEY`를 서버 측(API Route)에서만 사용한다.
 
 ## 작업 절차 (검증 루프)
 
