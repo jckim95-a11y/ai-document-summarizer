@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI 문서 요약 서비스
 
-## Getting Started
+PDF 또는 TXT 문서를 업로드하면 AI(OpenAI gpt-4o-mini)가 **한국어 요약**과 **핵심 키워드(3~7개)**를 추출해주는 웹 서비스입니다.
 
-First, run the development server:
+## 주요 기능
+
+- **문서 업로드**: 드래그 앤 드롭 또는 버튼 클릭으로 PDF/TXT 파일 업로드 (4.5MB 이하)
+- **AI 요약**: 원문 대비 20% 이내 길이로 한국어 요약문 생성
+- **키워드 추출**: 원문에 실제 등장하는 핵심 키워드 3~7개 추출
+- **복사/다운로드**: 요약 결과를 클립보드 복사 또는 .txt 파일로 다운로드
+
+## 기술 스택
+
+| 기술 | 역할 |
+|------|------|
+| Next.js (App Router) | 프론트엔드 + API Route |
+| OpenAI API (gpt-4o-mini) | 문서 요약 및 키워드 추출 |
+| Tailwind CSS | 스타일링 |
+| pdf-parse | PDF 텍스트 추출 |
+
+## 시작하기
 
 ```bash
+# 의존성 설치
+npm install
+
+# 환경변수 설정
+# .env 파일에 OPENAI_API_KEY를 추가하세요
+echo "OPENAI_API_KEY=your_key_here" > .env
+
+# 개발 서버 실행
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+브라우저에서 `http://localhost:3000`으로 접속합니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 프로젝트 문서
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- [PRD.md](PRD.md) — 기획서 (추진 배경, 목표, 기능 정의)
+- [PLAN.md](PLAN.md) — 개발 계획서 (성공 기준, 작업 순서, 리스크)
+- [DESIGN.md](DESIGN.md) — 설계서 (화면 구성, 데이터 흐름, API 설계)
+- [CHECK.md](CHECK.md) — 점검 결과 (Gap 분석, 보안 점검, 빌드 결과)
 
-## Learn More
+## 배포
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Vercel로 배포되어 있습니다. `OPENAI_API_KEY` 환경변수 설정이 필요합니다.
