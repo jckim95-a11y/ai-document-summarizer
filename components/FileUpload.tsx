@@ -2,7 +2,7 @@
 
 import { useCallback, useRef, useState, DragEvent, ChangeEvent } from 'react';
 
-const MAX_FILE_SIZE = 10 * 1024 * 1024;
+const MAX_FILE_SIZE = 4.5 * 1024 * 1024;
 const ALLOWED_TYPES = ['application/pdf', 'text/plain'];
 const ALLOWED_EXTENSIONS = ['.pdf', '.txt'];
 
@@ -23,7 +23,7 @@ export default function FileUpload({ onFileSelect, disabled }: FileUploadProps) 
       return 'PDF 또는 TXT 파일만 가능합니다';
     }
     if (file.size > MAX_FILE_SIZE) {
-      return '10MB 이하 파일만 가능합니다';
+      return '4.5MB 이하 파일만 가능합니다';
     }
     return null;
   }, []);
@@ -94,7 +94,7 @@ export default function FileUpload({ onFileSelect, disabled }: FileUploadProps) 
           파일을 여기에 끌어다 놓거나 클릭하세요
         </p>
         <p className="text-sm text-gray-500 dark:text-gray-400 mt-2">
-          PDF, TXT 파일 / 10MB 이하
+          PDF, TXT 파일 / 4.5MB 이하
         </p>
         {fileName && (
           <p className="mt-3 text-sm font-medium text-blue-600 dark:text-blue-400">

@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
 import { extractText } from '@/lib/extractText';
 import { summarizeText } from '@/lib/openai';
+import { checkRateLimit } from '@/lib/rateLimit';
 
-const MAX_FILE_SIZE = 10 * 1024 * 1024;
+const MAX_FILE_SIZE = 4.5 * 1024 * 1024;
 const MAX_TEXT_LENGTH = 100_000;
 const ALLOWED_TYPES = ['application/pdf', 'text/plain'];
 
@@ -18,6 +19,11 @@ export async function POST(request: Request) {
   const startTime = Date.now();
 
   try {
+    const ip = request.headers.get('x-forwarded-for')?.split(',')[0] ?? 'unknown';
+    if (!checkRateLimit(ip)) {
+      return errorResponse('RATE_LIMITED', '요청이 너무 많습니다. 잠시 후 다시 시도해주세요.', 429);
+    }
+
     const formData = await request.formData();
     const file = formData.get('file') as File | null;
 
@@ -30,7 +36,7 @@ export async function POST(request: Request) {
     }
 
     if (file.size > MAX_FILE_SIZE) {
-      return errorResponse('FILE_TOO_LARGE', '10MB 이하 파일만 가능합니다', 400);
+      return errorResponse('FILE_TOO_LARGE', '4.5MB 이하 파일만 가능합니다', 400);
     }
 
     if (file.type === 'application/pdf') {
@@ -60,9 +66,9 @@ export async function POST(request: Request) {
     }
 
     try {
-      const result = await summarizeText(text);
+      const { lengthRatio, ...result } = await summarizeText(text);
       console.log(
-        `[summarize] 완료 ${Date.now() - startTime}ms keywords=${result.keywords.length}`
+        `[summarize] 완료 ${Date.now() - startTime}ms keywords=${result.keywords.length} ratio=${(lengthRatio * 100).toFixed(1)}%`
       );
       return NextResponse.json(result);
     } catch {

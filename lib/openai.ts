@@ -28,7 +28,7 @@ const SYSTEM_PROMPT = `당신은 문서 요약 전문가입니다. 아래 규칙
 
 export async function summarizeText(
   text: string
-): Promise<{ summary: string; keywords: string[] }> {
+): Promise<{ summary: string; keywords: string[]; lengthRatio: number }> {
   const response = await openai.chat.completions.create({
     model: 'gpt-4o-mini',
     messages: [
@@ -52,10 +52,18 @@ export async function summarizeText(
     throw new Error('INVALID_RESPONSE_FORMAT');
   }
 
-  return {
-    summary: result.summary,
-    keywords: result.keywords
-      .filter((k: unknown): k is string => typeof k === 'string')
-      .slice(0, 7),
-  };
+  const keywords = result.keywords
+    .filter((k: unknown): k is string => typeof k === 'string')
+    .slice(0, 7);
+
+  if (keywords.length < 3) {
+    console.warn(`[openai] 키워드가 3개 미만입니다 (${keywords.length}개)`);
+  }
+
+  const lengthRatio = text.length > 0 ? result.summary.length / text.length : 0;
+  if (lengthRatio > 0.2) {
+    console.warn(`[openai] 요약이 원문의 ${(lengthRatio * 100).toFixed(1)}%로 20% 초과`);
+  }
+
+  return { summary: result.summary, keywords, lengthRatio };
 }
