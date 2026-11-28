@@ -53,7 +53,8 @@ export async function POST(request: Request) {
     let text: string;
     try {
       text = await extractText(file);
-    } catch {
+    } catch (err) {
+      console.error('[summarize] 텍스트 추출 실패:', err instanceof Error ? err.message : err);
       return errorResponse('EXTRACT_FAILED', '파일에서 텍스트를 추출할 수 없습니다', 500);
     }
 
