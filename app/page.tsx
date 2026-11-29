@@ -8,6 +8,7 @@ import LoadingSpinner from '@/components/LoadingSpinner';
 interface SummaryData {
   summary: string;
   keywords: string[];
+  charCount?: number;
 }
 
 interface ApiError {
@@ -131,7 +132,7 @@ export default function Home() {
 
         {result && (
           <div className="mt-8">
-            <SummaryResult summary={result.summary} keywords={result.keywords} />
+            <SummaryResult summary={result.summary} keywords={result.keywords} charCount={result.charCount} />
           </div>
         )}
 

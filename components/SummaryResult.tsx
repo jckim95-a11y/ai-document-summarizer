@@ -5,9 +5,10 @@ import { useState } from 'react';
 interface SummaryResultProps {
   summary: string;
   keywords: string[];
+  charCount?: number;
 }
 
-export default function SummaryResult({ summary, keywords }: SummaryResultProps) {
+export default function SummaryResult({ summary, keywords, charCount }: SummaryResultProps) {
   const [copied, setCopied] = useState(false);
 
   const formatText = () =>
@@ -32,9 +33,16 @@ export default function SummaryResult({ summary, keywords }: SummaryResultProps)
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-3">
-          요약문
-        </h2>
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-lg font-semibold text-gray-800 dark:text-gray-100">
+            요약문
+          </h2>
+          {charCount != null && (
+            <span className="text-sm text-gray-500 dark:text-gray-400">
+              {charCount.toLocaleString()}자
+            </span>
+          )}
+        </div>
         <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-5 text-gray-700 dark:text-gray-200 leading-relaxed whitespace-pre-wrap">
           {summary}
         </div>

@@ -70,11 +70,15 @@ export async function POST(request: Request) {
     }
 
     try {
-      const { lengthRatio, ...result } = await summarizeText(text, targetChars);
+      const result = await summarizeText(text, targetChars);
       console.log(
-        `[summarize] 완료 ${Date.now() - startTime}ms keywords=${result.keywords.length} ratio=${(lengthRatio * 100).toFixed(1)}%`
+        `[summarize] 완료 ${Date.now() - startTime}ms chars=${result.summary.length} target=${targetChars} keywords=${result.keywords.length}`
       );
-      return NextResponse.json(result);
+      return NextResponse.json({
+        summary: result.summary,
+        keywords: result.keywords,
+        charCount: result.summary.length,
+      });
     } catch (err) {
       console.error('[summarize] OpenAI 호출 실패:', err instanceof Error ? err.message : err);
       return errorResponse('SUMMARIZE_FAILED', '요약 처리 중 오류가 발생했습니다', 500);
