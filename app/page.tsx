@@ -15,11 +15,20 @@ interface ApiError {
   message: string;
 }
 
+type SummaryLength = 'short' | 'medium' | 'long';
+
+const LENGTH_OPTIONS: { value: SummaryLength; label: string; desc: string }[] = [
+  { value: 'short', label: '1페이지', desc: '~500자' },
+  { value: 'medium', label: '2페이지', desc: '~1000자' },
+  { value: 'long', label: '4페이지', desc: '~2000자' },
+];
+
 export default function Home() {
   const [file, setFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<SummaryData | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
+  const [summaryLength, setSummaryLength] = useState<SummaryLength>('medium');
 
   const handleFileSelect = (selectedFile: File) => {
     setFile(selectedFile);
@@ -40,6 +49,7 @@ export default function Home() {
     try {
       const formData = new FormData();
       formData.append('file', file);
+      formData.append('length', summaryLength);
 
       const response = await fetch('/api/summarize', {
         method: 'POST',
@@ -77,13 +87,31 @@ export default function Home() {
         <FileUpload onFileSelect={handleFileSelect} disabled={loading} />
 
         {file && !loading && !result && (
-          <div className="mt-6 text-center">
-            <button
-              onClick={handleSubmit}
-              className="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium text-lg"
-            >
-              요약 시작
-            </button>
+          <div className="mt-6 space-y-4">
+            <div className="flex justify-center gap-3">
+              {LENGTH_OPTIONS.map((opt) => (
+                <button
+                  key={opt.value}
+                  onClick={() => setSummaryLength(opt.value)}
+                  className={`px-4 py-2 rounded-lg border text-sm font-medium transition-colors ${
+                    summaryLength === opt.value
+                      ? 'bg-blue-600 text-white border-blue-600'
+                      : 'bg-white dark:bg-zinc-800 text-gray-700 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:border-blue-400'
+                  }`}
+                >
+                  {opt.label}
+                  <span className="block text-xs opacity-70">{opt.desc}</span>
+                </button>
+              ))}
+            </div>
+            <div className="text-center">
+              <button
+                onClick={handleSubmit}
+                className="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors font-medium text-lg"
+              >
+                요약 시작
+              </button>
+            </div>
           </div>
         )}
 

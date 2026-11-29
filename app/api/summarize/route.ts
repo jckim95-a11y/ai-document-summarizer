@@ -26,6 +26,9 @@ export async function POST(request: Request) {
 
     const formData = await request.formData();
     const file = formData.get('file') as File | null;
+    const lengthParam = (formData.get('length') as string) ?? 'medium';
+    const TARGET_CHARS: Record<string, number> = { short: 500, medium: 1000, long: 2000 };
+    const targetChars = TARGET_CHARS[lengthParam] ?? 1000;
 
     if (!file) {
       return errorResponse('NO_FILE', '파일을 선택해주세요', 400);
@@ -67,7 +70,7 @@ export async function POST(request: Request) {
     }
 
     try {
-      const { lengthRatio, ...result } = await summarizeText(text);
+      const { lengthRatio, ...result } = await summarizeText(text, targetChars);
       console.log(
         `[summarize] 완료 ${Date.now() - startTime}ms keywords=${result.keywords.length} ratio=${(lengthRatio * 100).toFixed(1)}%`
       );
