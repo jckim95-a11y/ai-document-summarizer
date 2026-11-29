@@ -9,16 +9,18 @@ interface SummarySection {
 }
 
 interface SummaryResultProps {
+  source?: string;
   sections: SummarySection[];
   keywords: string[];
   charCount?: number;
 }
 
-export default function SummaryResult({ sections, keywords, charCount }: SummaryResultProps) {
+export default function SummaryResult({ source, sections, keywords, charCount }: SummaryResultProps) {
   const [copied, setCopied] = useState(false);
 
   const formatText = () => {
-    const body = sections.map((s, i) => {
+    const sourceText = source ? `[출처] ${source}\n\n` : '';
+    const body = sourceText + sections.map((s, i) => {
       const header = `${i + 1}. ${s.title}`;
       const points = s.points.map(p => `  * ${p}`).join('\n');
       return points ? `${header}\n${s.content}\n${points}` : `${header}\n${s.content}`;
@@ -56,6 +58,11 @@ export default function SummaryResult({ sections, keywords, charCount }: Summary
           )}
         </div>
         <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-5 space-y-5">
+          {source && (
+            <p className="text-gray-600 dark:text-gray-300 text-sm italic border-l-4 border-blue-500 pl-3">
+              {source}
+            </p>
+          )}
           {sections.map((section, i) => (
             <div key={i}>
               <h3 className="text-base font-semibold text-blue-700 dark:text-blue-400 mb-2">

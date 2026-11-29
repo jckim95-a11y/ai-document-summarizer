@@ -12,6 +12,7 @@ interface SummarySection {
 }
 
 interface SummaryData {
+  source?: string;
   sections: SummarySection[];
   keywords: string[];
   charCount?: number;
@@ -138,7 +139,7 @@ export default function Home() {
 
         {result && (
           <div className="mt-8">
-            <SummaryResult sections={result.sections} keywords={result.keywords} charCount={result.charCount} />
+            <SummaryResult source={result.source} sections={result.sections} keywords={result.keywords} charCount={result.charCount} />
           </div>
         )}
 
