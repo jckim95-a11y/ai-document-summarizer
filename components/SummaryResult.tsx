@@ -2,17 +2,29 @@
 
 import { useState } from 'react';
 
+interface SummarySection {
+  title: string;
+  content: string;
+  points: string[];
+}
+
 interface SummaryResultProps {
-  summary: string;
+  sections: SummarySection[];
   keywords: string[];
   charCount?: number;
 }
 
-export default function SummaryResult({ summary, keywords, charCount }: SummaryResultProps) {
+export default function SummaryResult({ sections, keywords, charCount }: SummaryResultProps) {
   const [copied, setCopied] = useState(false);
 
-  const formatText = () =>
-    `[요약]\n${summary}\n\n[키워드]\n${keywords.join(', ')}`;
+  const formatText = () => {
+    const body = sections.map((s, i) => {
+      const header = `${i + 1}. ${s.title}`;
+      const points = s.points.map(p => `  * ${p}`).join('\n');
+      return points ? `${header}\n${s.content}\n${points}` : `${header}\n${s.content}`;
+    }).join('\n\n');
+    return `[요약]\n${body}\n\n[키워드]\n${keywords.join(', ')}`;
+  };
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(formatText());
@@ -43,8 +55,24 @@ export default function SummaryResult({ summary, keywords, charCount }: SummaryR
             </span>
           )}
         </div>
-        <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-5 text-gray-700 dark:text-gray-200 leading-relaxed whitespace-pre-wrap">
-          {summary}
+        <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-5 space-y-5">
+          {sections.map((section, i) => (
+            <div key={i}>
+              <h3 className="text-base font-semibold text-blue-700 dark:text-blue-400 mb-2">
+                {i + 1}. {section.title}
+              </h3>
+              <p className="text-gray-700 dark:text-gray-200 leading-relaxed mb-2">
+                {section.content}
+              </p>
+              {section.points.length > 0 && (
+                <ul className="list-disc list-inside space-y-1 text-gray-600 dark:text-gray-300 text-sm pl-2">
+                  {section.points.map((point, j) => (
+                    <li key={j}>{point}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
         </div>
       </div>
 
